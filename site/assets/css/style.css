@@ -318,6 +318,9 @@ strong { font-weight: 600; }
 .testimonial--feature blockquote p { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.5; font-weight: 400; }
 .testimonial--feature blockquote p:last-child { font-style: italic; font-size: var(--step-2); line-height: 1.3; color: var(--accent); }
 .testimonial figcaption { margin-top: 1.4rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: var(--step--1); color: var(--muted); }
+/* one quote, full width, until more come in with consent (Jade, 12.1.26) */
+@media (min-width: 900px) { .testimonials.testimonials--single { grid-template-columns: minmax(0, 52rem); } }
+.offers-note { margin: 1.2rem 0 0; color: var(--ink-soft); }
 .testimonial--placeholder { background: transparent; border: 1.5px dashed var(--line); display: flex; flex-direction: column; justify-content: center; min-height: 180px; }
 .testimonial--placeholder p { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--muted); margin: 0; }
 
