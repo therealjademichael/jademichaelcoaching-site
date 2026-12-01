@@ -113,9 +113,9 @@
   }
   doc.querySelectorAll("[data-offers]").forEach(function (wrap) {
     wrap.innerHTML = (S.offers || []).map(function (o, i) {
-      var deep = i === 1;
+      var deep = o.deep != null ? !!o.deep : i === 1;
       return '<article class="offer' + (deep ? " offer--deep" : "") + '" data-reveal data-delay="' + i + '">' +
-        '<p class="offer__tag">' + (deep ? "The deep container" : "The beginning") + "</p>" +
+        '<p class="offer__tag">' + esc(o.tag || (deep ? "The deep container" : "The beginning")) + "</p>" +
         "<h3>" + esc(o.name) + "</h3>" +
         '<p class="offer__summary">' + esc(o.summary) + "</p>" +
         "<ul>" + o.includes.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
