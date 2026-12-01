@@ -7,7 +7,7 @@ window.SITE = {
   brand: "Jade Michael",
   business: "Jade Michael Co LLC",
   tagline: "The artistry of consciousness.",
-  roles: ["Coach", "Artist"],
+  roles: ["Mind Coder", "Artist"],
   // The title line in the logo lockups (Guidelines 02)
   titleLine: "Coach \u00b7 Artist",
 
