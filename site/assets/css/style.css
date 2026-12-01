@@ -584,6 +584,7 @@ strong { font-weight: 600; }
 .landing h1 em { display: block; font-weight: 300; }
 .roles { list-style: none; padding: 0; margin: 0 0 2.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; font: 400 var(--step--1)/1.4 var(--font-label); letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); }
 .roles li { display: inline-flex; align-items: center; gap: 0.9rem; }
+.landing__copy > :last-child { margin-bottom: 0; }
 .roles li + li::before {
   content: ""; width: 0.65em; height: 0.65em; background: var(--gold);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.8 7.2 16.8 11.2 24 12 16.8 12.8 12.8 16.8 12 24 11.2 16.8 7.2 12.8 0 12 7.2 11.2 11.2 7.2 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
