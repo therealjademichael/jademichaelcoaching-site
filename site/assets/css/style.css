@@ -233,7 +233,7 @@ strong { font-weight: 600; }
 .hero__media { position: relative; justify-self: center; width: min(100%, 470px); }
 .hero__media .frame { z-index: 1; }
 .hero__media .orbit { left: -58px; bottom: 9%; z-index: 2; color: var(--ink); }
-.hero__media .orbit::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--bg); box-shadow: var(--shadow); z-index: -1; transition: background-color 0.5s; }
+.hero__media .orbit::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); z-index: -1; transition: background-color 0.5s; }
 @media (max-width: 600px) {
   .hero__media { width: 82%; }
   .hero__media .orbit { width: 116px; height: 116px; left: -34px; }
