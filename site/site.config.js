@@ -44,26 +44,46 @@ window.SITE = {
 
   // PLACEHOLDER: package names are working titles
   offers: [
+    // tag: the small label on the card. deep: true gives the dark card. (Jade, 12.1.26)
     {
-      name: "The Four-Session Journey",
-      summary: "Four sessions over two months, every other week.",
-      price: "$1,500",
-      priceNote: "or two payments of $750",
+      name: "The Year\u2011Long Container",  // \u2011 keeps "Year-Long" together
+      tag: "The full journey",
+      deep: true,
+      summary: "Six months of coding, then six months of Artist Activation. Twenty-four sessions in all.",
+      price: "",  // set with Jade before showPrices goes on
+      priceNote: "",
       includes: [
-        "Four 90-minute Source Code sessions on Zoom",
-        "Every other week, so each shift has room to land",
+        "Months one to six: Mind Coding with Source Code",
+        "Months seven to twelve: Artist Activation, awakening the artist in you",
+        "Twenty-four 90-minute sessions on Zoom, two a month",
         "A recording of every session",
         "Starts with a free 30-minute connection call"
       ]
     },
     {
       name: "The Six-Month Container",
-      summary: "Two 90-minute sessions a month for six months. Twelve sessions in all.",
+      tag: "The deep container",
+      deep: false,
+      summary: "Six months of coding, two sessions a month. Twelve sessions in all.",
       price: "$500",
       priceNote: "per month for six months",
       includes: [
         "Twelve 90-minute Source Code sessions on Zoom",
         "Two sessions a month, for the deep, layered stuff",
+        "A recording of every session",
+        "Starts with a free 30-minute connection call"
+      ]
+    },
+    {
+      name: "The Three-Month Container",
+      tag: "The beginning",
+      deep: false,
+      summary: "Three months of coding, two sessions a month. Six sessions in all.",
+      price: "",  // set with Jade before showPrices goes on
+      priceNote: "",
+      includes: [
+        "Six 90-minute Source Code sessions on Zoom",
+        "Two sessions a month, so each shift has room to land",
         "A recording of every session",
         "Starts with a free 30-minute connection call"
       ]

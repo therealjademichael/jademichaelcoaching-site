@@ -14,7 +14,7 @@ Don't touch any domain or DNS until Jade signs off.
 
 ```
 index.html            Landing: Jade's photo, "Coach · Artist", three doors (Coaching, Music, Fashion)
-coaching.html         Coaching: her message, Neurosovereignty, the Costa Rica initiation, Source Code, offers
+coaching.html         Coaching: her message, Source Code, her path, beyond the healing loop, offers
 artistry.html         Artistry: Music + Fashion doors, latest release, the feed, Holy Motherlover card
 feed.js               Jade's Artistry feed (newest post at the top)
 holy-mother-lover.html  Fashion landing that will link to the future Holy Motherlover site
