@@ -9,7 +9,7 @@ window.SITE = {
   tagline: "The artistry of consciousness.",
   roles: ["Mind Coder", "Artist"],
   // The title line in the logo lockups (Guidelines 02)
-  titleLine: "Coach \u00b7 Artist",
+  titleLine: "Mind Coder \u00b7 Artist",
 
   hmlName: "Holy Motherlover",
 
