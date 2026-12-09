@@ -55,9 +55,7 @@ window.SITE = {
       includes: [
         "Months one to six: Mind Coding with Source Code",
         "Months seven to twelve: Artist Activation",
-        "Twenty-four 90-minute sessions on Zoom, two a month",
-        "A recording of every session",
-        "Starts with a free 30-minute connection call"
+        "Twenty-four 90-minute sessions on Zoom (bi-weekly)"
       ]
     },
     {
