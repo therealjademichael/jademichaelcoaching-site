@@ -60,18 +60,16 @@ window.SITE = {
       ]
     },
     {
-      name: "The Six-Month Container",
+      name: "The Full Coding Arc",  // the six-month container (Jade, 12.8.26)
       tag: "Quantum Mind Coding only",  // Jade, 12.8.26
       deep: false,
       sand: true,
-      summary: "Six months of coding, two sessions a month. Twelve sessions in all.",
+      summary: "Six months to rewrite the code running your consciousness and reality.",  // Jade, 12.8.26
       price: "$500",
       priceNote: "per month for six months",
       includes: [
-        "Twelve 90-minute Source Code sessions on Zoom",
-        "Two sessions a month, for the deep, layered stuff",
-        "A recording of every session",
-        "Starts with a free 30-minute connection call"
+        "Twelve 90-minute sessions on Zoom (bi\u2011weekly)",
+        "A recording of every session"
       ]
     },
     {
