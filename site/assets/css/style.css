@@ -331,7 +331,7 @@ strong { font-weight: 600; }
 
 /* ---------- Offers ---------- */
 .offers { display: grid; gap: 1.4rem; margin-top: 3rem; }
-@media (min-width: 1000px) { .offers { grid-auto-flow: column; grid-auto-columns: 1fr; } .offers .offer h3 { font-size: var(--step-2); } } /* one row, however many containers */
+@media (min-width: 1000px) { .offers { grid-auto-flow: column; grid-auto-columns: 1fr; } .offers .offer h3 { font-size: var(--step-2); } .offers .offer .btn { padding-inline: 1rem; } } /* one row, however many containers */
 .offer {
   display: flex; flex-direction: column; padding: clamp(1.8rem, 4vw, 2.8rem);
   border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); position: relative; overflow: hidden;
@@ -353,7 +353,7 @@ strong { font-weight: 600; }
 .offer__price small { display: block; font-family: var(--font-body); font-size: var(--step--1); color: inherit; opacity: 0.85; margin-top: 0.2rem; }
 .offer__price.is-hidden { font-style: italic; font-size: var(--step-1); }
 .offer__price.is-hidden:empty { padding-top: 0; border-top: 0; } /* no price line: keep the button at the bottom, drop the rule (Jade, 12.8.26) */
-.offer .btn { margin-top: 1.4rem; align-self: center; }
+.offer .btn { margin-top: 1.4rem; align-self: center; text-align: center; }
 
 /* ---------- Final CTA band ---------- */
 .cta-band { overflow: hidden; text-align: center; }
