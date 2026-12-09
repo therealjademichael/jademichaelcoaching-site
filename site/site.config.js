@@ -60,7 +60,7 @@ window.SITE = {
     },
     {
       name: "The Six-Month Container",
-      tag: "The deep container",
+      tag: "Quantum Mind Coding only",  // Jade, 12.8.26
       deep: false,
       summary: "Six months of coding, two sessions a month. Twelve sessions in all.",
       price: "$500",
@@ -74,7 +74,7 @@ window.SITE = {
     },
     {
       name: "The Three-Month Container",
-      tag: "The beginning",
+      tag: "Quantum Mind Coding only",  // Jade, 12.8.26
       deep: false,
       summary: "Three months of coding, two sessions a month. Six sessions in all.",
       price: "",  // set with Jade before showPrices goes on
