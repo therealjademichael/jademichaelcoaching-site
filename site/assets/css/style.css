@@ -352,7 +352,8 @@ strong { font-weight: 600; }
 .offer--deep .offer__price { border-top-color: color-mix(in srgb, var(--band-ink) 18%, transparent); }
 .offer__price small { display: block; font-family: var(--font-body); font-size: var(--step--1); color: inherit; opacity: 0.85; margin-top: 0.2rem; }
 .offer__price.is-hidden { font-style: italic; font-size: var(--step-1); }
-.offer .btn { margin-top: 1.4rem; align-self: flex-start; }
+.offer__price.is-hidden:empty { padding-top: 0; border-top: 0; } /* no price line: keep the button at the bottom, drop the rule (Jade, 12.8.26) */
+.offer .btn { margin-top: 1.4rem; align-self: center; }
 
 /* ---------- Final CTA band ---------- */
 .cta-band { overflow: hidden; text-align: center; }

@@ -18,7 +18,7 @@ window.SITE = {
 
   // Prices stay hidden until Jade says otherwise. Flip to true to show them everywhere.
   showPrices: false,
-  pricesHiddenText: "Investment shared on your free connection call.",
+  pricesHiddenText: "",  // Jade, 12.8.26: no line on the cards, just the button
 
   email: "jade@jademichael.co",
 
