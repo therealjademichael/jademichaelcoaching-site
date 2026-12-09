@@ -49,12 +49,12 @@ window.SITE = {
       name: "The Artistry of Consciousness",  // the year-long container (Jade, 12.8.26)
       tag: "The full journey",
       deep: true,
-      summary: "Six months of coding, then six months of Artist Activation. Twenty-four sessions in all.",
+      summary: "In one year, we rewrite the code that keeps you in the healing loop & awaken the artist inside.",  // Jade, 12.8.26
       price: "",  // set with Jade before showPrices goes on
       priceNote: "",
       includes: [
         "Months one to six: Mind Coding with Source Code",
-        "Months seven to twelve: Artist Activation, awakening the artist in you",
+        "Months seven to twelve: Artist Activation",
         "Twenty-four 90-minute sessions on Zoom, two a month",
         "A recording of every session",
         "Starts with a free 30-minute connection call"
