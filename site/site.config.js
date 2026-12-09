@@ -45,6 +45,7 @@ window.SITE = {
   // PLACEHOLDER: package names are working titles
   offers: [
     // tag: the small label on the card. deep: true gives the dark card. (Jade, 12.1.26)
+    // sand: true gives the sand card. (Jade, 12.8.26)
     {
       name: "The Artistry of Consciousness",  // the year-long container (Jade, 12.8.26)
       tag: "The full journey",
@@ -62,6 +63,7 @@ window.SITE = {
       name: "The Six-Month Container",
       tag: "Quantum Mind Coding only",  // Jade, 12.8.26
       deep: false,
+      sand: true,
       summary: "Six months of coding, two sessions a month. Twelve sessions in all.",
       price: "$500",
       priceNote: "per month for six months",
