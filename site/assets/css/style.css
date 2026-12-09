@@ -321,6 +321,7 @@ strong { font-weight: 600; }
 /* one quote, full width, until more come in with consent (Jade, 12.1.26) */
 @media (min-width: 900px) { .testimonials.testimonials--single { grid-template-columns: minmax(0, 52rem); } }
 .offers-note { margin: 1.2rem 0 0; color: var(--ink-soft); }
+.offers-purpose { margin-top: 1.6rem; }
 .testimonial--placeholder { background: transparent; border: 1.5px dashed var(--line); display: flex; flex-direction: column; justify-content: center; min-height: 180px; }
 .testimonial--placeholder p { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--muted); margin: 0; }
 
