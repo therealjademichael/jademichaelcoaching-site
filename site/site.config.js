@@ -46,7 +46,7 @@ window.SITE = {
   offers: [
     // tag: the small label on the card. deep: true gives the dark card. (Jade, 12.1.26)
     {
-      name: "The Year\u2011Long Container",  // \u2011 keeps "Year-Long" together
+      name: "The Artistry of Consciousness",  // the year-long container (Jade, 12.8.26)
       tag: "The full journey",
       deep: true,
       summary: "Six months of coding, then six months of Artist Activation. Twenty-four sessions in all.",
