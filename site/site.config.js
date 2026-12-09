@@ -78,7 +78,7 @@ window.SITE = {
       name: "The Three\u2011Month Rewrite",  // Jade, 12.8.26; \u2011 keeps "Three-Month" together
       tag: "Quantum Mind Coding only",  // Jade, 12.8.26
       deep: false,
-      summary: "Three months of coding, two sessions a month. Six sessions in all.",
+      summary: "Three months to rewrite the code running your consciousness and reality.",  // Jade, 12.8.26
       price: "",  // set with Jade before showPrices goes on
       priceNote: "",
       includes: [
