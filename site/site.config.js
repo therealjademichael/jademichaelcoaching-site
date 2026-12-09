@@ -55,7 +55,7 @@ window.SITE = {
       includes: [
         "Months one to six: Mind Coding with Source Code",
         "Months seven to twelve: Artist Activation",
-        "Twenty-four 90-minute sessions on Zoom (bi-weekly)"
+        "Twenty-four 90-minute sessions on Zoom (bi\u2011weekly)"  // \u2011 keeps "bi-weekly" together
       ]
     },
     {
