@@ -82,10 +82,8 @@ window.SITE = {
       price: "",  // set with Jade before showPrices goes on
       priceNote: "",
       includes: [
-        "Six 90-minute Source Code sessions on Zoom",
-        "Two sessions a month, so each shift has room to land",
-        "A recording of every session",
-        "Starts with a free 30-minute connection call"
+        "Six 90-minute sessions on Zoom (bi\u2011weekly)",
+        "A recording of every session"
       ]
     }
   ],
