@@ -92,7 +92,7 @@ window.SITE = {
 
   // Main menu. "match" lists the pages that light up that menu item.
   nav: [
-    { label: "Coaching", href: "coaching.html", match: ["coaching", "source-code", "session", "work-with-jade", "apply"] },
+    { label: "Coaching", href: "coaching.html", match: ["coaching", "coaching-paths", "immersion", "source-code", "session", "work-with-jade", "apply"] },
     { label: "Artistry", href: "artistry.html", match: ["artistry", "holy-mother-lover"] },
     { label: "About", href: "about.html" },
     { label: "FAQ", href: "faq.html" }
