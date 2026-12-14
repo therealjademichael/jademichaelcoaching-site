@@ -392,6 +392,45 @@ strong { font-weight: 600; }
 .prose .ring-list { margin-top: 0; }
 .cta-band .immersion-price { font-family: var(--font-display); font-size: var(--step-3); color: var(--band-accent); margin: 1.6rem 0 0.3rem; }
 .immersion-price__change:empty { display: none; }
+/* Immersion keepsakes: the guide and the wall calendar, drawn in CSS (Jade, 12.14.26) */
+.keep-calls { margin-top: 1.6rem; max-width: 40em; }
+.keepsakes { display: grid; gap: clamp(1.75rem, 4vw, 2.5rem); margin-top: clamp(2rem, 5vw, 3rem); }
+@media (min-width: 800px) { .keepsakes { grid-template-columns: 1fr 1fr; } }
+.keepsake { margin: 0; display: flex; flex-direction: column; }
+.keepsake__art {
+  display: grid; place-items: center; min-height: 23rem; padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--radius); border: 1px solid var(--card-edge); overflow: hidden;
+  background: color-mix(in srgb, var(--sand) 22%, var(--surface));
+}
+.keepsake figcaption { margin-top: 1.2rem; }
+.keepsake figcaption h3 { font-size: var(--step-2); margin: 0 0 0.4rem; }
+.keepsake figcaption p { margin: 0; color: var(--ink-soft); }
+.art-kicker { margin: 0; font-family: var(--font-label); font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+.guide-art { display: grid; width: min(100%, 17.5rem); }
+.guide-art__sheet {
+  grid-area: 1 / 1; padding: 1.7rem 1.5rem 2rem; border-radius: 4px;
+  background: var(--surface); border: 1px solid var(--card-edge); box-shadow: var(--shadow); transform: rotate(-2deg);
+}
+.guide-art__sheet--back { transform: rotate(3.5deg) translate(0.5rem, 0.25rem); }
+.guide-art__title { margin: 0.45rem 0 0; padding-bottom: 0.8rem; border-bottom: 1px solid var(--gold); font-family: var(--font-display); font-style: italic; font-size: 1.6rem; line-height: 1.1; color: var(--ink); }
+.guide-art__toc { list-style: none; counter-reset: guide; padding: 0; margin: 1.1rem 0 0; display: grid; gap: 0.6rem; }
+.guide-art__toc li { counter-increment: guide; display: flex; gap: 0.6rem; font-size: 0.78rem; line-height: 1.35; color: var(--ink-soft); }
+.guide-art__toc li::before { content: counter(guide, decimal-leading-zero); flex: none; font-family: var(--font-display); font-style: italic; color: var(--accent); }
+.week-art {
+  position: relative; width: min(100%, 20rem); padding: 1.7rem 1.3rem 1.4rem; border-radius: 4px;
+  background: var(--surface); border: 1px solid var(--card-edge); box-shadow: var(--shadow); transform: rotate(1.5deg);
+}
+.week-art::before { content: ""; position: absolute; top: -0.5rem; left: 50%; width: 0.9rem; height: 0.9rem; margin-left: -0.45rem; border-radius: 50%; background: var(--gold); box-shadow: var(--shadow); }
+.week-art__title { margin: 0.35rem 0 1rem; font-family: var(--font-display); font-style: italic; font-size: 1.45rem; line-height: 1.1; color: var(--ink); }
+.week-art__grid { display: grid; grid-template-columns: 1.3rem repeat(7, 1fr); gap: 0.3rem; }
+.week-art__day { font-family: var(--font-label); font-size: 0.6rem; letter-spacing: 0.1em; text-align: center; color: var(--accent); }
+.week-art__label { display: grid; place-items: center; color: var(--accent); }
+.week-art__label svg { width: 0.95rem; height: 0.95rem; fill: currentColor; }
+.week-art__cell { display: grid; align-content: start; gap: 0.32rem; min-height: 3.6rem; padding: 0.5rem 0.3rem; border-radius: 3px; background: color-mix(in srgb, var(--sand) 16%, var(--surface)); }
+.week-art__cell--eve { background: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
+.week-art__cell i { display: block; height: 3px; border-radius: 2px; background: var(--gold); }
+.week-art__cell i:nth-child(2) { width: 70%; opacity: 0.7; }
+.week-art__cell i:nth-child(3) { width: 45%; opacity: 0.5; }
 
 /* ---------- Callout ---------- */
 .callout {
