@@ -10,6 +10,12 @@ The site is connected to Jade's Netlify project (elaborate-mooncake-3b4d74) thro
 
 Don't touch any domain or DNS until Jade signs off.
 
+## The newsletter signup
+
+The "Stay close" box in the footer posts to `/api/newsletter` (`netlify/functions/newsletter.js`). It adds the person to the Monday board **Jade Michael Co CRM**, or adds the tag **JadeMichael.co Newsletter** if they are already on it. The words are under `newsletter` in `site.config.js`; delete that block and the box disappears.
+
+It needs one setting in Netlify: `MONDAY_TOKEN`, a Monday API token that can edit that board. Without it, visitors see "That did not go through."
+
 ## File layout
 
 ```

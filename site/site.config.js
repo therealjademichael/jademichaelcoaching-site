@@ -22,6 +22,16 @@ window.SITE = {
 
   email: "jade@jademichael.co",
 
+  // The newsletter signup in the footer of every page. People who join land on the
+  // contact list with the tag "JadeMichael.co Newsletter". DRAFT words: Jade to approve.
+  newsletter: {
+    heading: "Stay close",
+    line: "New offerings, music and musings, sent to your inbox.",
+    button: "Join the list",
+    note: "Unsubscribe any time.",
+    thanks: "You're on the list. Thank you, love."
+  },
+
   // The little line sketch (hair + sunglasses) floating in the bottom-right corner.
   // Retired in Guidelines v1.0 (10.28.26). Click it and you land on the apply page.
   showSketch: false,
