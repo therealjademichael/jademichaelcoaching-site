@@ -375,6 +375,23 @@ strong { font-weight: 600; }
 .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-display); font-style: italic; font-size: var(--step-3); line-height: 1; color: var(--accent); grid-row: span 2; min-width: 2.2ch; }
 .steps h3 { margin: 0; font-size: var(--step-2); }
 .steps p { margin: 0; color: var(--ink-soft); max-width: 40em; }
+/* Immersion page (Jade, 12.14.26): the week as days, ring bullets, the price on black */
+.steps.steps--days > li { grid-template-columns: 8.5rem 1fr; }
+.steps.steps--days > li::before { content: attr(data-day); font-size: var(--step-2); min-width: 0; white-space: nowrap; grid-row: 1 / span 3; }
+.steps.steps--days > li > * { grid-column: 2; }
+@media (max-width: 640px) {
+  .steps.steps--days > li { grid-template-columns: 1fr; }
+  .steps.steps--days > li::before { grid-row: auto; }
+  .steps.steps--days > li > * { grid-column: 1; }
+}
+.ring-list { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.8rem; }
+.ring-list li { display: flex; gap: 0.7rem; color: var(--ink-soft); }
+.ring-list li::before { content: ""; flex: none; width: 0.65em; height: 0.65em; margin-top: 0.5em; border-radius: 50%; border: 1.5px solid var(--gold); }
+.steps .ring-list li { display: flex; padding: 0; border: 0; counter-increment: none; }
+.steps .ring-list li::before { content: ""; min-width: 0; grid-row: auto; font-size: inherit; line-height: inherit; }
+.prose .ring-list { margin-top: 0; }
+.cta-band .immersion-price { font-family: var(--font-display); font-size: var(--step-3); color: var(--band-accent); margin: 1.6rem 0 0.3rem; }
+.immersion-price__change:empty { display: none; }
 
 /* ---------- Callout ---------- */
 .callout {

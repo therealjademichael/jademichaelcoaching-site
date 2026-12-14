@@ -90,6 +90,14 @@ window.SITE = {
     }
   ],
 
+  // The 1:1 in-person week-long immersion (immersion.html). Shown on its page, whatever showPrices says. (Jade, 12.14.26)
+  // On January 1, 2027: price "$14,000", and priceChange "".
+  immersion: {
+    price: "$11,000",
+    priceNote: "travel included",
+    priceChange: "This price holds through December 31, 2026. From January 1, 2027, it's $14,000."
+  },
+
   // Main menu. "match" lists the pages that light up that menu item.
   nav: [
     { label: "Coaching", href: "coaching.html", match: ["coaching", "coaching-paths", "immersion", "source-code", "session", "work-with-jade", "apply"] },
