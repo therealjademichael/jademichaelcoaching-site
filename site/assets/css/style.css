@@ -135,8 +135,11 @@ strong { font-weight: 600; }
 .btn--block { width: 100%; }
 /* Coaching paths: the page the Coaching door opens, two ways in on the moonstone (Jade, 12.14.26) */
 .paths { display: grid; place-items: center; min-height: calc(100svh - 84px); padding-block: clamp(3rem, 8vw, 6rem); }
-.paths__inner { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; max-width: 36rem; }
+.paths__inner { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; width: 100%; max-width: 44rem; }
 .paths__btn { min-height: 76px; padding: 1.1rem 2rem; font-size: var(--step-1); text-align: center; }
+/* ivory buttons, Deep Sand words: plain Sand is too faint to read on ivory (Guidelines 03) (Jade, 12.14.26) */
+.paths__btn { background: var(--surface); color: var(--accent); border-color: var(--card-edge); box-shadow: var(--shadow); }
+.paths__btn:hover { background: var(--surface); color: var(--accent); border-color: var(--accent); }
 .section--band .btn--ghost { color: var(--band-ink); border-color: color-mix(in srgb, var(--band-ink) 40%, transparent); }
 .section--band .btn:not(.btn--ghost) { background: var(--band-accent); color: var(--band-bg); }
 .section--band .btn--ghost:hover { background: color-mix(in srgb, var(--band-ink) 8%, transparent); border-color: var(--band-ink); }
