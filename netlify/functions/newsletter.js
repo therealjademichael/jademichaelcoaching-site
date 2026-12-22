@@ -1,11 +1,11 @@
 // POST /api/newsletter  { email }
 // The newsletter box in the footer. Adds the person to the Monday board "Jade Michael Co CRM",
-// the one contact list for both companies, with the tag "JadeMichael.co Newsletter".
+// the one contact list for both companies, with the tags "Jade Michael" and "JadeMichael.co Newsletter".
 // Someone already on the list keeps their row and every tag they have; this only adds to it.
 // Needs MONDAY_TOKEN in Netlify. Nothing secret lives in this repo.
 const BOARD = process.env.CRM_BOARD_ID || "18441421918";
 const C = { email: "email_mm9dztny", asked: "color_mm9dqn4g", first: "date_mm9d9vws", where: "text_mm9d7gre", tags: "dropdown_mm9fzk4v" };
-const TAG = "JadeMichael.co Newsletter";
+const TAGS = ["Jade Michael", "JadeMichael.co Newsletter"]; // whose world, then how they arrived
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 const OURS = /^(www\.)?jademichael\.co$|^([a-z0-9-]+--)?elaborate-mooncake-3b4d74\.netlify\.app$/;
 
@@ -42,7 +42,7 @@ async function join(email, where) {
   if (p) {
     await monday(
       `mutation($b: ID!, $i: ID!, $v: JSON!) { change_multiple_column_values(board_id: $b, item_id: $i, column_values: $v, create_labels_if_missing: true) { id } }`,
-      { b: BOARD, i: String(p.id), v: JSON.stringify({ [C.asked]: { label: "Yes" }, [C.tags]: { labels: [...new Set([...p.tags, TAG])] } }) }
+      { b: BOARD, i: String(p.id), v: JSON.stringify({ [C.asked]: { label: "Yes" }, [C.tags]: { labels: [...new Set([...p.tags, ...TAGS])] } }) }
     );
     return;
   }
@@ -50,7 +50,7 @@ async function join(email, where) {
   await monday(
     `mutation($b: ID!, $n: String!, $v: JSON!) { create_item(board_id: $b, item_name: $n, column_values: $v, create_labels_if_missing: true) { id } }`,
     { b: BOARD, n: email, v: JSON.stringify({
-      [C.email]: { email, text: email }, [C.asked]: { label: "Yes" }, [C.tags]: { labels: [TAG] },
+      [C.email]: { email, text: email }, [C.asked]: { label: "Yes" }, [C.tags]: { labels: TAGS },
       [C.first]: { date: today }, [C.where]: where,
     }) }
   );
