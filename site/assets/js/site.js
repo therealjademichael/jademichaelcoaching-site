@@ -70,8 +70,15 @@
       footer.innerHTML = '<div class="container">' + fine + "</div>";
     } else {
       var navList = (S.nav || []).concat(S.navMore || []).map(function (n) { return '<li><a href="' + n.href + '">' + esc(n.label) + "</a></li>"; }).join("");
+      var nl = S.newsletter;
+      var signup = !nl ? "" :
+        '<form class="signup" data-signup novalidate><div class="signup__words"><h2 class="signup__h">' + esc(nl.heading) + "</h2><p>" + esc(nl.line) + "</p></div>" +
+        '<div class="signup__do"><div class="signup__row"><input type="text" name="company" hidden tabindex="-1" autocomplete="off">' +
+        '<label class="sr-only" for="signup-email">Your email</label><input id="signup-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>' +
+        '<button class="btn btn--small" type="submit">' + esc(nl.button) + "</button></div>" +
+        '<p class="signup__note" role="status">' + esc(nl.note) + ' <a href="privacy.html">Privacy</a></p></div></form>';
       footer.innerHTML =
-        '<div class="container"><div class="footer__grid">' +
+        '<div class="container">' + signup + '<div class="footer__grid">' +
         '<div class="footer__brand"><a class="wordmark" href="index.html" aria-label="Jade Michael, home">' + WORDMARK + "</a><p>" + esc(S.tagline || "") + "</p></div>" +
         '<div><p class="footer__h">Explore</p><ul class="footer__list">' + navList + '<li><a href="' + apply + '">Book a free connection call</a></li></ul></div>' +
         '<div><p class="footer__h">Connect</p><ul class="footer__list">' +
@@ -83,6 +90,23 @@
         "</div>" + fine + "</div>";
     }
   }
+
+  /* ---------- Newsletter signup (saves to the contact list through /api/newsletter) ---------- */
+  var form = doc.querySelector("[data-signup]");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = form.querySelector("button"), note = form.querySelector(".signup__note"), input = form.elements.email;
+    if (!input.value.trim() || !input.checkValidity()) { note.textContent = "That email does not look right."; input.focus(); return; }
+    btn.disabled = true;
+    fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: input.value, company: form.elements.company.value }) })
+      .then(function (r) {
+        if (r.ok) { form.querySelector(".signup__row").hidden = true; note.textContent = S.newsletter.thanks; return; }
+        btn.disabled = false;
+        note.textContent = r.status === 400 ? "That email does not look right." : "That did not go through. Please try once more.";
+      })
+      .catch(function () { btn.disabled = false; note.textContent = "That did not go through. Please try once more."; });
+  });
 
   /* ---------- Config wiring ---------- */
   doc.querySelectorAll("[data-href]").forEach(function (el) {

@@ -26,7 +26,7 @@ Jade's two registers at once: playful and street ("come play in the quantum," "b
 - No Holy Motherlover store or products on this site. The Fashion door and the footer link go to holymotherlover.com, which is its own site. No links or products from former partners. No crisis-line section or 988/911 links (Jade's call).
 - Jade is the creator (not co-creator) of Neurosovereignty.
 - Artistry feed posts go in `feed.js`, newest first.
-- Don't build a form. The intake form is monday.com, and booking is TidyCal (URLs in `site.config.js`).
+- Don't build another form. The only one built into the site is the footer newsletter signup (`netlify/functions/newsletter.js`), which adds people to the Monday board Jade Michael Co CRM with the tag "JadeMichael.co Newsletter". The intake form is monday.com, and booking is TidyCal (URLs in `site.config.js`).
 - Don't touch domains or DNS, and don't deploy to production without Jade's go-ahead.
 
 ## Publishing: painting vs plumbing

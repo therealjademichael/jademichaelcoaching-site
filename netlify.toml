@@ -2,3 +2,13 @@
 # README.md and CLAUDE.md stay at the repo root so they are not served.
 [build]
   publish = "site"
+
+# The one piece of server code: the footer's newsletter signup.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
