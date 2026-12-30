@@ -31,7 +31,7 @@ Jade's two registers at once: playful and street ("come play in the quantum," "b
 
 ## Publishing: painting vs plumbing
 
-Read `EDITING.md`. Every pull request gets a **Plumbing check**. Green ("Painting only") means Jade can have it merged after she has seen the preview and said yes. Red ("Plumbing change") waits for Woody: send it to him in Slack as a "Plumbing request for Woody". Never push straight to `main`, and never edit `.github/`.
+Read `EDITING.md`. Every pull request gets a label called **Plumbing check**. Green ("Painting only") means Jade can have it merged after she has seen the preview and said yes. Yellow ("Waiting for Woody") waits for Woody: it isn't an error, so send it to him in Slack as a "Plumbing request for Woody". Red, or no Plumbing check label at all, means the check itself broke: don't merge, tell Woody. "Read the change" passing only means the check ran. Never push straight to `main`, and never edit `.github/`.
 
 ## Before launch
 
