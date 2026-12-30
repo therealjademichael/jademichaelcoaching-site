@@ -3,13 +3,16 @@
 // Jade (and her Claude) may merge "painting" changes herself: words, pictures, colors, styles,
 // and posts in her Artistry feed.
 // Anything that moves money, data or people through the site is "plumbing" and waits for Woody.
-// This check fails when a pull request touches plumbing, so it's obvious which is which.
+// The workflow puts the answer on the pull request as a label named "Plumbing check": green for
+// painting, yellow "Waiting for Woody" for plumbing. Plumbing is not an error, so this script only
+// fails when it can't read the change.
 //
 // Plumbing = a protected file changed, a page added or removed, or any link, price, form,
 // script, email address or site switch changed anywhere (even inside a file that is otherwise
 // just words).
 
 import { execSync } from "node:child_process";
+import { appendFileSync } from "node:fs";
 
 const base = process.env.BASE_SHA;
 const head = process.env.HEAD_SHA;
@@ -61,7 +64,11 @@ function plumbingTokens(text) {
   return out.sort();
 }
 
-const show = (sha, file) => { try { return sh(`git show ${sha}:"${file}"`); } catch { return null; } };
+// A new or deleted file is missing on one side. That is normal, so git's complaint is kept out of the log.
+const show = (sha, file) => {
+  try { return execSync(`git show ${sha}:"${file}"`, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }); }
+  catch { return null; }
+};
 
 const changed = sh(`git diff --name-status ${base} ${head}`).trim().split("\n").filter(Boolean);
 const problems = [];
@@ -74,8 +81,12 @@ for (const line of changed) {
   if (/^site\/[^/]+\.html$/.test(file) && /^[ADR]/.test(status)) { problems.push(`${file}: page added, removed or renamed`); continue; }
   if (/\.(png|jpe?g|webp|gif|svg|avif|heic|woff2?|ico)$/i.test(file) && !/^[DR]/.test(status)) continue; // new or replaced pictures and fonts are painting
   if (/^[DR]/.test(status)) { problems.push(`${file}: file removed or renamed (something may still point to it)`); continue; }
-  const before = plumbingTokens(show(base, file) ?? "");
-  const after = plumbingTokens(show(head, file) ?? "");
+  const old = show(base, file), now = show(head, file);
+  // An edited file must be readable before and after; a new or deleted one, on its own side.
+  const unread = status === "M" ? old === null || now === null : old === null && now === null;
+  if (unread) { problems.push(`${file}: the check couldn't read this file`); continue; }
+  const before = plumbingTokens(old ?? "");
+  const after = plumbingTokens(now ?? "");
   if (FEED.test(file)) {
     // Feed posts come and go; only a link to somewhere off the list is plumbing.
     const was = new Set(before);
@@ -99,4 +110,4 @@ const summary = problems.length
 
 if (process.env.GITHUB_STEP_SUMMARY) sh(`cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'\n${summary}\nEOF`);
 console.log(summary);
-process.exit(problems.length ? 1 : 0);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `verdict=${problems.length ? "plumbing" : "painting"}\n`);
